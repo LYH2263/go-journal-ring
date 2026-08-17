@@ -6,6 +6,7 @@ func (l *Log) Len() int {
 	return l.cap - l.tail + l.head
 }
 func (l *Log) Append(msg string) bool {
+	if l.Len() >= l.cap { return false }
 	l.buf[l.head%l.cap] = msg
 	l.head++
 	return true
